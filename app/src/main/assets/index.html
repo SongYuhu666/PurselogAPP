@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Purselog记账</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">Purselog记账</h1>
+                <div class="month-nav">
+                    <button class="nav-btn" id="prevMonth">&#8249;</button>
+                    <span class="current-month" id="currentMonth"></span>
+                    <button class="nav-btn" id="nextMonth">&#8250;</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="summary-card">
+            <div class="summary-item">
+                <span class="summary-label">本月支出</span>
+                <span class="summary-value expense" id="totalExpense">¥0.00</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-label">本月收入</span>
+                <span class="summary-value income" id="totalIncome">¥0.00</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-label">结余</span>
+                <span class="summary-value balance" id="balance">¥0.00</span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="records">明细</button>
+            <button class="tab-btn" data-tab="stats">统计</button>
+        </div>
+
+        <div class="tab-content">
+            <div class="tab-pane active" id="recordsTab">
+                <div class="records-list" id="recordsList">
+                    <div class="empty-state">
+                        <div class="empty-icon">💰</div>
+                        <p>还没有记账记录</p>
+                        <p class="empty-hint">点击下方按钮开始记账</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane" id="statsTab">
+                <div class="stats-container">
+                    <div class="stats-section">
+                        <h3 class="stats-title">支出分类</h3>
+                        <div class="stats-list" id="expenseStats"></div>
+                    </div>
+                    <div class="stats-section">
+                        <h3 class="stats-title">收入分类</h3>
+                        <div class="stats-list" id="incomeStats"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="fab" id="addBtn">
+            <span class="fab-icon">+</span>
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="addModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">添加记录</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="type-selector">
+                    <button class="type-btn active" data-type="expense">支出</button>
+                    <button class="type-btn" data-type="income">收入</button>
+                </div>
+
+                <div class="form-group">
+                    <label>金额</label>
+                    <input type="number" id="amountInput" placeholder="0.00" step="0.01" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>分类</label>
+                    <div class="category-grid" id="categoryGrid"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>日期</label>
+                    <input type="date" id="dateInput">
+                </div>
+
+                <div class="form-group">
+                    <label>备注</label>
+                    <input type="text" id="noteInput" placeholder="添加备注（可选）">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn">取消</button>
+                <button class="btn btn-primary" id="saveBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>记录详情</h2>
+                <button class="modal-close" id="closeDetailModal">&times;</button>
+            </div>
+            <div class="modal-body" id="detailContent"></div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="deleteBtn">删除</button>
+                <button class="btn btn-primary" id="editBtn">编辑</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
